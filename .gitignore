@@ -1,0 +1,23 @@
+﻿# build output
+build/
+bin/*.exe
+bin/*.dll
+bin/*.obj
+*.obj
+*.pdb
+*.ilk
+*.lib
+
+# model files
+*.whitesea
+*.gguf
+*.bin
+
+# local run artefacts
+*.log
+run-limited.*
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
