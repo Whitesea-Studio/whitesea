@@ -115,6 +115,25 @@ now (20 GB / 2297 slots)   99.3%
 
 **The hit rate climbs with conversation length**: 92.5% at 100 tokens → 96.3% at 300 → 99.3% at 1000. A low number from a short run is not the engine's fault; the profile is simply not warm yet.
 
+### Decode is capped by memory bandwidth
+
+Every generated token walks 40 layers, reading 6 experts per layer — about 2 GB in total. Nearly all of it comes from RAM (99.3% hit rate; only 28.8 MB per token reaches the disk).
+
+This machine is dual-channel DDR5-6000: 96 GB/s theoretical, ~40 GB/s measured. 2 GB ÷ 40 GB/s ≈ 52 ms, and that is the bulk of one token's time.
+
+**CPU compute is never the limit** — it sits far below peak during decode. **The SSD is not the limit either** — measured disk wait is 2.7 ms per token.
+
+So the only lever left is **bandwidth**:
+
+| Memory | Measured bandwidth | Expert read per token | Decode |
+|---|---|---|---|
+| Dual-channel DDR5-6000 (now) | ~40 GB/s | ~52 ms | **11.15 (measured)** |
+| Quad-channel DDR5-6000 | ~80 GB/s | ~26 ms | **around 15 (projected)** |
+
+A faster CPU, a faster SSD, or more software tuning will not move it — none of them is the bottleneck.
+
+**Caveat: that second row is a projection** assuming every other stage stays exactly as it is. Laptops have no quad-channel memory, so verifying it means a different platform. The other route to bandwidth (UCLK 1:1, 61.4 → 96 GB/s) was tried on this machine and it would not boot.
+
 ### The two engines are strong in opposite places
 
 | | Prefill | Decode |
