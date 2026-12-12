@@ -5,6 +5,8 @@
 白海是在 [Basalt](https://github.com/jesdga95/basalt) 和 [Strata](https://github.com/Niko1221/strata) 两个引擎的基础上重建的：
 骨架取自 Basalt（读得快），调度思路取自 Strata（吐得快），中间的核心自己写。
 
+> 如果这个项目帮你省了时间，可以 [请我喝杯咖啡](https://ko-fi.com/whitesea) ☕
+
 ---
 
 ## 适用边界（先看这个，不符合就跑不了）

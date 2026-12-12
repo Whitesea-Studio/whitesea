@@ -5,6 +5,8 @@
 Whitesea is rebuilt from two engines: [Basalt](https://github.com/jesdga95/basalt) and [Strata](https://github.com/Niko1221/strata).
 The skeleton comes from Basalt (it reads fast), the scheduling ideas from Strata (it emits fast), and the core in between is ours.
 
+> If this saved you time, you can [buy me a coffee](https://ko-fi.com/whitesea) ☕
+
 ---
 
 ## Requirements (read this first — if it doesn't match, it won't run)
