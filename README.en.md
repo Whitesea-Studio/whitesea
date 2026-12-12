@@ -390,7 +390,9 @@ The pack's `vision/mmproj` section (972 MB) is empty, and `tensors.txt` lists ze
 
 ### Long-prompt ceiling
 
-Prefill currently submits 480-token blocks so Basalt's internal prefill cannot overrun. A 16000-token prefill measures 124.5 t/s across 34 consecutive blocks.
+Up to 16000 tokens it is a **single submission** (kMaxChunkTokens = 16384 on our side); the engine then loops over it internally in 1024-token blocks — 16000 measures 124.5 t/s across 16 internal blocks.
+
+Above 16384 our layer splits the prompt itself, but **resumed prefill (a second submission at pos != 0) is broken in practice**: the first block runs, the second crashes. Root cause not found, so the current working ceiling is 16384.
 
 ### The service layer is not end-to-end verified
 
