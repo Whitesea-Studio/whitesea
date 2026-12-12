@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 REM ============================================================
 REM  build.bat  --  build the merge workspace (our build dir)
 REM  NOTE: keep this file pure ASCII. cmd reads it as GBK.
@@ -7,7 +7,7 @@ setlocal
 
 set SRC=C:\merge\whitesea-work
 set BUILD=C:\merge\build
-set NINJA=C:\Users\15810\AppData\Local\Microsoft\WinGet\Links\ninja.exe
+set NINJA=ninja.exe
 set VSVARS=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat
 set CUDA=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5
 
