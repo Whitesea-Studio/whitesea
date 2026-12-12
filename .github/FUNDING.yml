@@ -1,0 +1,11 @@
+﻿# 打赏入口 —— 等填好就会在仓库右上角出现「Sponsor」按钮。
+#
+# 现在全是注释，GitHub 会忽略它、不显示按钮。
+# 填哪个就把哪一行的注释去掉：
+#
+#   ko_fi: whitesea                          # ko-fi.com/whitesea（海外，提现走 Payoneer）
+#   buy_me_a_coffee: whitesea                # buymeacoffee.com/whitesea
+#   custom: ["https://afdian.com/a/xxxx"]    # 爱发电（国内，支付宝/微信提现，最快）
+#   custom: ["https://ko-fi.com/whitesea"]
+#
+# custom 可以写多个，GitHub 会全列出来。
